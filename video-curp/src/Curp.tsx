@@ -10,35 +10,23 @@ const ease = Easing.inOut(Easing.cubic);
 const useT = () => useCurrentFrame() / FPS;
 
 // ───────── Zoom del video ─────────
-const SEG = [0, 4.38, 8.38, 17.53, 22.32, 24.0, 27.5];
-const PUNCH = [1.86, 3.28, 4.58, 5.4, 7.06, 7.88, 10.94, 12.68, 13.6, 14.62, 17.16, 18.08, 20.38, 21.86, 22.92, 25.58, 26.76];
-const zoomAt = (t: number) => {
-  let seg = 0;
-  for (let i = 0; i < SEG.length - 1; i++) if (t >= SEG[i]) seg = i;
-  const local = (t - SEG[seg]) / (SEG[seg + 1] - SEG[seg]);
-  let z = (seg % 2 === 0 ? 1.0 : 1.14) + 0.05 * local;
-  for (const k of PUNCH) {
-    const d = t - k;
-    if (d >= 0) z += 0.08 * Math.min(d / 0.08, 1) * Math.exp(-Math.max(d - 0.08, 0) * 4);
-  }
-  return z;
-};
+// Suave y continuo, sin saltos en los cortes ni golpes de zoom en las palabras.
+const zoomAt = (t: number) =>
+  interpolate(t, [0, 4.4, 12.0, 12.6, 20.0, 20.6, 27.5], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
 
 // ───────── Texto ─────────
 type TxP = {
   text: string; at: number; to: number; y: number; size: number;
   x?: number; align?: "left" | "center" | "right"; pixel?: boolean; weight?: number; color?: string; grow?: boolean;
 };
-// Palabra que entra con zoom cuando la dices, crece despacio y sale con un zoom corto.
+// Palabra que entra con aparición suave y sube 24 px con frenado (sin rebote ni cambio de tamaño).
 const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pixel, weight = 900, color = C.aqua, grow = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
   const p = popAt(frame, fps, at);
-  const out = interpolate(t, [to - 0.14, to], [0, 1], clampX);
-  const g = grow ? 1 + 0.06 * ((t - at) / Math.max(to - at, 0.2)) : 1;
-  const sc = interpolate(p, [0, 1], [0.55, 1]) * g * (1 + 0.1 * out);
+  const out = interpolate(t, [to - 0.2, to], [0, 1], clampX);
   const pos: React.CSSProperties =
     align === "center" ? { left: 0, right: 0, textAlign: "center" } :
     align === "right" ? { right: 1080 - x, textAlign: "right" } : { left: x, textAlign: "left" };
@@ -46,7 +34,7 @@ const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pi
   return (
     <div
       style={{
-        position: "absolute", top: y, ...pos, opacity: Math.min(1, p * 2) * (1 - out), transform: `scale(${sc})`, transformOrigin: origin,
+        position: "absolute", top: y, ...pos, opacity: Math.min(1, p * 2) * (1 - out), transform: `translateY(${(1 - p) * 24}px)`, transformOrigin: origin, textShadow: color === C.deep ? undefined : "0 3px 20px rgba(0,0,0,0.45)",
         fontFamily: pixel ? PIXEL : POPPINS, fontWeight: pixel ? 700 : weight, fontSize: size, lineHeight: 1,
         letterSpacing: pixel ? 4 : -size * 0.03, color, whiteSpace: "nowrap",
       }}
@@ -72,7 +60,7 @@ const Ov: React.FC<{ at: number; to: number; size?: number; cy?: number; childre
   const p = popAt(frame, fps, at, 12);
   const out = interpolate(t, [to - 0.16, to], [0, 1], clampX);
   return (
-    <div style={{ position: "absolute", left: 540 - size / 2, top: cy - size / 2, width: size, height: size, opacity: Math.min(1, p * 2) * (1 - out), transform: `scale(${interpolate(p, [0, 1], [0.4, 1]) * (1 + 0.12 * out)})` }}>
+    <div style={{ position: "absolute", left: 540 - size / 2, top: cy - size / 2, width: size, height: size, opacity: Math.min(1, p * 2) * (1 - out), transform: `translateY(${(1 - p) * 24}px)` }}>
       {children}
     </div>
   );
@@ -226,8 +214,8 @@ const SerieTitulo: React.FC = () => {
     const p1 = popAt(frame, fps, at1), p2 = popAt(frame, fps, at2);
     return (
       <div style={{ position: "absolute", right: 40, top: y, display: "flex", alignItems: "baseline", gap: 22 }}>
-        <span style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 74, letterSpacing: -2, color: C.deep, opacity: t >= at1 ? Math.min(1, p1 * 2) : 0, transform: `scale(${interpolate(p1, [0, 1], [0.55, 1])})`, transformOrigin: "100% 60%" }}>ANOTHER</span>
-        <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 110, letterSpacing: 3, color: C.deep, opacity: t >= at2 ? Math.min(1, p2 * 2) : 0, transform: `scale(${interpolate(p2, [0, 1], [0.55, 1])})`, transformOrigin: "100% 60%" }}>{w2}</span>
+        <span style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 74, letterSpacing: -2, color: C.deep, opacity: t >= at1 ? Math.min(1, p1 * 2) : 0, transform: `translateY(${(1 - p1) * 24}px)` }}>ANOTHER</span>
+        <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 110, letterSpacing: 3, color: C.deep, opacity: t >= at2 ? Math.min(1, p2 * 2) : 0, transform: `translateY(${(1 - p2) * 24}px)` }}>{w2}</span>
       </div>
     );
   };

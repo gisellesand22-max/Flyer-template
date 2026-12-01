@@ -4,11 +4,11 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/800.css";
 import "@fontsource/poppins/900.css";
 import "@fontsource/pixelify-sans/700.css";
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
-// Rebote de entrada puro (sin hooks): arranca en el segundo `at`
-export const popAt = (frame: number, fps: number, at: number, damping = 14) =>
-  spring({ frame: frame - at * fps, fps, config: { damping, stiffness: 190, mass: 0.6 } });
+// Entrada suave SIN rebote: de 0 a 1 en 0.3 s con frenado, a partir del segundo `at`
+export const popAt = (frame: number, fps: number, at: number, _damping = 0) =>
+  Easing.out(Easing.cubic)(interpolate(frame - at * fps, [0, 0.3 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
 
 // Paleta del brandbook: aqua (principal) y sus variaciones, más blanco
 export const C = {
@@ -26,13 +26,9 @@ export const PIXEL = "'Pixelify Sans', monospace";
 export const FPS = 30;
 export const FRAMES = 824;
 
-// Rebote de entrada que arranca en el segundo `at` (tiempo del video cortado)
-export const usePop = (at: number, damping = 13) => {
+// Entrada suave sin rebote (versión con hook)
+export const usePop = (at: number) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return spring({
-    frame: frame - at * fps,
-    fps,
-    config: { damping, stiffness: 190, mass: 0.6 },
-  });
+  return popAt(frame, fps, at);
 };

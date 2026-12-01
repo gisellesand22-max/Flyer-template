@@ -27,8 +27,7 @@ export const SerieAnotherDay: React.FC<{ tiempos?: Tiempos; color?: string }> = 
           letterSpacing: pixel ? 3 : -2,
           color,
           opacity: t >= at ? Math.min(1, p * 2) : 0,
-          transform: `scale(${interpolate(p, [0, 1], [0.55, 1])})`,
-          transformOrigin: "100% 60%",
+          transform: `translateY(${(1 - p) * 24}px)`,
         }}
       >
         {texto}

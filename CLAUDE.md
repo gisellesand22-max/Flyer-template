@@ -13,7 +13,7 @@ Se escribe siempre exactamente así, en todos los videos de esta serie. Código 
 3. `DAY` y `UPDATE`: fuente pixel (Pixelify Sans Bold 700), 110 px, interletrado 3 px.
 4. Las filas van a 80 px y 200 px del borde superior, a 40 px del borde derecho. Las palabras de cada fila van alineadas por la línea base, con 22 px entre ellas.
 5. Color: aqua profundo `#0B5E66` sobre fondos claros (pared). Aqua `#7FE3E8` solo si el fondo es oscuro.
-6. Animación: cada palabra entra con zoom (de 55% a 100% con rebote suave y aparición) en el segundo exacto en que Giselle la dice. Orden: ANOTHER, DAY, ANOTHER, UPDATE.
+6. Animación: cada palabra entra con aparición suave y sube 24 px con frenado, sin rebote ni cambio de tamaño, en el segundo exacto en que Giselle la dice. Orden: ANOTHER, DAY, ANOTHER, UPDATE.
 7. Se queda en pantalla al inicio junto con el título del video (hasta unos 4 segundos), para poder tomar la captura de portada.
 8. Si Giselle no dice la frase en el audio, aparece igual al inicio con los tiempos por defecto del componente.
 9. No se cambia el fondo del video: nada de fondo azul, tinte o degradado.
