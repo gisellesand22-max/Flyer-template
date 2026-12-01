@@ -147,19 +147,38 @@ const Lista: React.FC<{ t: number }> = ({ t }) => (
 );
 
 // ───────── Textos ─────────
-// Títulos: se quedan los dos juntos al inicio, para la portada (segundos 0 a 5)
+// Títulos: estilo de la referencia, centrados arriba. Se quedan los dos juntos al inicio (segundos 0 a 5)
+// "ChatGPT" (nombre del video) en aqua, lo demás en blanco.
 const T_END = 5.0;
-const Titulos: React.FC = () => (
-  <>
-    <Tx text="TECH" at={0.0} to={T_END} y={88} x={60} align="left" size={100} weight={800} />
-    <Tx text="0" at={0.0} to={T_END} y={55} x={366} align="left" size={180} pixel />
-    <Tx text="DRAMA" at={0.0} to={T_END} y={88} x={500} align="left" size={100} weight={800} />
-    <Tx text="No es que" at={0.1} to={T_END} y={232} x={60} align="left" size={68} weight={700} />
-    <Tx text="ChatGPT" at={0.1} to={T_END} y={292} x={60} align="left" size={208} />
-    <Tx text="sepa" at={0.1} to={T_END} y={528} x={60} align="left" size={92} weight={700} />
-    <Tx text="TODO" at={0.1} to={T_END} y={500} x={290} align="left" size={180} pixel />
-  </>
-);
+const Titulos: React.FC = () => {
+  const t = useT();
+  if (t > T_END) return null;
+  const line = (at: number, y: number, style: React.CSSProperties, children: React.ReactNode) => {
+    const a = easeOut(interpolate(t, [at, at + 0.25], [0, 1], clampX));
+    const out = interpolate(t, [T_END - 0.2, T_END], [1, 0], clampX);
+    return (
+      <div style={{ position: "absolute", left: 0, right: 0, top: y, textAlign: "center", whiteSpace: "nowrap", lineHeight: 1, opacity: Math.min(a, out), transform: `translateY(${(1 - a) * 24}px)`, textShadow: "0 2px 18px rgba(0,0,0,0.5)", ...style }}>
+        {children}
+      </div>
+    );
+  };
+  return (
+    <>
+      {line(0.0, 120, { display: "flex", justifyContent: "center", alignItems: "baseline", gap: 16 }, (
+        <>
+          <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 46, letterSpacing: 8, color: C.white }}>TECH</span>
+          <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 70, color: C.white }}>0</span>
+          <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 46, letterSpacing: 8, color: C.white }}>DRAMA</span>
+        </>
+      ))}
+      {line(0.1, 222, { fontFamily: POPPINS, fontWeight: 600, fontSize: 64, color: C.white }, "No es que")}
+      {line(0.1, 296, { fontFamily: POPPINS, fontWeight: 900, fontSize: 196, letterSpacing: -6, color: C.aqua }, "ChatGPT")}
+      {line(0.1, 520, { fontFamily: POPPINS, fontWeight: 600, fontSize: 64, color: C.white }, (
+        <>sepa <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 84 }}>TODO</span></>
+      ))}
+    </>
+  );
+};
 
 const TOP = 110;
 // DETRÁS de tu cabeza (aqua, gigantes; tu cabeza tapa un poco la parte baja)

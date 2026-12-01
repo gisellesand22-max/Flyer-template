@@ -6,7 +6,7 @@ import numpy as np, cv2
 from PIL import Image
 src, matte_dir, model, out = sys.argv[1:5]
 W, H = 1080, 1920
-SUAVE = 0.3    # intensidad del suavizado de piel (0 a 1). 0.6 se veía demasiado suave
+SUAVE = 0.2    # intensidad del suavizado de piel (0 a 1). 0.6 y 0.3 se veían demasiado suaves
 DIENTES = 1.0  # intensidad del blanqueado de dientes (0 a 1)
 
 det = cv2.FaceDetectorYN.create(model, "", (W, H), 0.6, 0.3, 5000)

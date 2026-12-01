@@ -20,13 +20,16 @@ Se escribe siempre exactamente así, en todos los videos de esta serie. Código 
 
 ## Título de la serie: TECH 0 DRAMA
 
-Se escribe siempre así. Código listo para copiar: `marca-personal/componentes/SerieTech0Drama.tsx`.
+Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una referencia de TikTok). Código de referencia: `video-chatgpt-no-sabe-todo/src/Sabe.tsx`, componente `Titulos`.
 
-1. `TECH` y `DRAMA` en Poppins ExtraBold (800), 100 px. El `0` en fuente pixel (Pixelify Sans), 180 px, entre las dos palabras, en una sola fila.
-2. Arriba a la izquierda del video (60 px del borde izquierdo, `TECH` y `DRAMA` a 88 px del borde superior).
-3. Color: aqua `#7FE3E8` con sombra suave si el fondo es variado (árboles, cielo). Aqua profundo `#0B5E66` sobre fondos claros y lisos.
-4. Aparece con desvanecido suave (sin rebote) y se queda al inicio junto con el título del video, unos 5 segundos, para tomar la portada.
-5. El título del video va debajo, con una palabra muy grande (Poppins Black) y una palabra en pixel. Si Giselle no dice "Tech 0 Drama" en el audio, no se sincroniza con la voz.
+1. Centrado arriba, en tres bloques, con el título del video debajo de la serie:
+   1. Serie: `TECH` + `0` + `DRAMA` en una sola línea, en **blanco**, a 120 px del borde superior. `TECH` y `DRAMA` en Poppins Bold 46 px con interletrado 8 px; el `0` en fuente pixel (Pixelify Sans) 70 px.
+   2. Línea chica del título en **blanco** (Poppins SemiBold 64 px), por ejemplo "No es que".
+   3. Palabra clave del título en **aqua** `#7FE3E8`, muy grande (Poppins Black 196 px, interletrado -6 px). Es el nombre del video.
+   4. Cierre del título en blanco (Poppins SemiBold 64 px) con una palabra en pixel de 84 px, por ejemplo "sepa TODO".
+2. Sombra suave detrás del texto (`0 2px 18px rgba(0,0,0,0.5)`) para que se lea sobre árboles o cielo.
+3. Aparece con desvanecido suave (sin rebote) y se queda unos 5 segundos al inicio, junto con el título del video, para tomar la portada.
+4. Si Giselle no dice "Tech 0 Drama" en el audio, no se sincroniza con la voz.
 
 ## Reglas generales de estilo (resumen)
 
