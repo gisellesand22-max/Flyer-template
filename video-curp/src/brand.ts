@@ -24,7 +24,7 @@ export const POPPINS = "Poppins, sans-serif";
 export const PIXEL = "'Pixelify Sans', monospace";
 
 export const FPS = 30;
-export const FRAMES = 824;
+export const FRAMES = 782;
 
 // Entrada suave sin rebote (versión con hook)
 export const usePop = (at: number) => {

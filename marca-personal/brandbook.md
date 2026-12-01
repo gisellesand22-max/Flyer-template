@@ -219,7 +219,7 @@ La serie se llama **ANOTHER DAY ANOTHER UPDATE** y se escribe siempre igual en t
 
 ### Retoque (preset guardado)
 
-Suavizado de piel 0.2 y dientes 1.0, en cara y cuello. Es el nivel aprobado en "No es que ChatGPT sepa todo" y se usa en todos los videos. Detalle en `CLAUDE.md`.
+Suavizado de piel 0.2 y dientes 1.0, en cara y cuello. Es el nivel aprobado en "No es que ChatGPT sepa todo" y se usa en todos los videos, escalado al tamaño de la cara para que se vea igual en cualquier encuadre. Detalle en `CLAUDE.md`.
 
 ### Movimiento (reglas)
 

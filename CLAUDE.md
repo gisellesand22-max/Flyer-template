@@ -61,9 +61,9 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 
 | Preset | Valor | Notas |
 |---|---|---|
-| Suavizado de piel (`SUAVE`) | **0.2** (escala de 0 a 1) | Un solo filtro bilateral (9, 30, 7), mezclado al 20% sobre cara y cuello. Más alto se ve demasiado suave: 0.6 y 0.3 fueron rechazados. |
+| Suavizado de piel (`SUAVE`) | **0.2** (escala de 0 a 1) | Un filtro bilateral (9, 30, 7) mezclado al 20% sobre cara y cuello. 0.6 y 0.3 fueron rechazados por demasiado suaves. |
+| Escala con el tamaño de la cara (`REF_CARA`) | **173 px** | Ancho de cara del video de ChatGPT, donde se aprobó el nivel. El filtro se escala con el ancho real de la cara (`k = ancho / 173`, entre 1 y 3.5). Sin esto, en videos con la cara grande (unos 410 px en Google Maps y CURP) la piel se veía con mucha textura. |
 | Dientes (`DIENTES`) | **1.0** | Solo se aclaran los píxeles de dientes, con menos saturación y un poco más de brillo. |
 | Alcance | Cara y cuello, y dientes | No se retoca el cuerpo ni el fondo. |
-| Verificación | Diferencia media en la cara de unos 2.65 | Medida entre el video original y el retocado, en 5 cuadros. Si da un valor muy distinto, el nivel cambió. |
 
-Uso: `python3 scripts/retoque.py public/toma.mp4 public/matte modelo_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet.
+Uso: `python3 scripts/retoque.py public/toma.mp4 public/matte modelo_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet. Si Giselle dice que se ve con mucha textura o muy plástica, se ajusta `SUAVE` (por ejemplo 0.3 más suave, 0.15 menos) y se guarda aquí.

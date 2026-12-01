@@ -2,8 +2,9 @@
 # Uso: python3 scripts/cortar_silencios.py assets/original.mov public/toma.mp4
 import subprocess, sys, json
 src, out = sys.argv[1], sys.argv[2]
+# Se quitó la primera toma de "En general estos sistemas" (original 10.49 a 11.90): la dices dos veces seguidas.
 # Tramos con voz (ffmpeg silencedetect, -32 dB, pausas de 0.3 s o más), con 0.06 s de margen por lado.
-segs = [(0.765,5.141),(5.486,9.490),(10.485,19.634),(19.898,24.688),(24.988,26.671),(27.075,30.542)]
+segs = [(0.765,5.141),(5.486,9.490),(11.900,19.634),(19.898,24.688),(24.988,26.671),(27.075,30.542)]
 n=len(segs); f=[]
 f.append(f"[0:v]fps=30,scale=1080:1920,format=yuv420p,split={n}"+"".join(f"[v{i}]" for i in range(n)))
 f.append(f"[0:a:0]aformat=sample_rates=48000:channel_layouts=stereo,asplit={n}"+"".join(f"[a{i}]" for i in range(n)))

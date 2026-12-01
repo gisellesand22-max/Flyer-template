@@ -7,12 +7,20 @@ import { Base, Person } from "./Layers";
 // Todos los tiempos están en segundos del video ya cortado (27.5 s).
 const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.inOut(Easing.cubic);
-const useT = () => useCurrentFrame() / FPS;
+// Se quitó la primera toma de "En general estos sistemas" (1.415 s, en el segundo 8.38).
+// Todos los tiempos de este archivo están escritos en la línea de tiempo anterior al corte;
+// `aViejo` convierte el tiempo real del video nuevo a esa línea de tiempo.
+const CORTE = 8.38;
+const QUITADO = 1.415;
+const aViejo = (t: number) => (t < CORTE ? t : t + QUITADO);
+const frameViejo = (f: number) => aViejo(f / FPS) * FPS;
+const useT = () => aViejo(useCurrentFrame() / FPS);
 
 // ───────── Zoom del video ─────────
 // Suave y continuo, sin saltos en los cortes ni golpes de zoom en las palabras.
+const END_NUEVO = 26.05;
 const zoomAt = (t: number) =>
-  interpolate(t, [0, 4.4, 12.0, 12.6, 20.0, 20.6, 27.5], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
+  interpolate(t, [0, 4.4, 10.6, 11.2, 18.6, 19.2, END_NUEVO], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
 
 // ───────── Texto ─────────
 type TxP = {
@@ -21,7 +29,7 @@ type TxP = {
 };
 // Palabra que entra con aparición suave y sube 24 px con frenado (sin rebote ni cambio de tamaño).
 const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pixel, weight = 900, color = C.aqua, grow = true }) => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
@@ -53,7 +61,7 @@ const Scene: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ 
 
 // Ilustración centrada sobre tu camiseta: entra con rebote en `at` y sale con zoom en `to`
 const Ov: React.FC<{ at: number; to: number; size?: number; cy?: number; children: React.ReactNode }> = ({ at, to, size = 400, cy = 1260, children }) => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
@@ -207,7 +215,7 @@ const Lock: React.FC = () => (
 // y el título del video va grande sobre tu playera negra (aqua).
 const T_TITLES = 4.4;
 const SerieTitulo: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const row = (at1: number, at2: number, w2: string, y: number) => {
@@ -268,8 +276,8 @@ const SIDE = { color: C.deep, weight: 700 } as const;
 const FRONT: TxP[] = [
   { text: "10", at: 4.46, to: 5.3, y: 400, x: 40, align: "left", size: 150, pixel: true, color: C.deep },
   { text: "ojos", at: 5.82, to: 6.45, y: 400, x: 1040, align: "right", size: 90, ...SIDE },
-  { text: "estos sistemas", at: 8.82, to: 10.4, y: 285, size: 100, ...SIDE },
-  { text: "en general", at: 8.5, to: 8.82, y: 400, x: 40, align: "left", size: 70, ...SIDE },
+  { text: "estos sistemas", at: 10.5, to: 10.92, y: 285, size: 100, ...SIDE },
+  { text: "en general", at: 9.84, to: 10.45, y: 400, x: 40, align: "left", size: 70, ...SIDE },
   { text: "cada rasgo", at: 11.46, to: 12.42, y: 400, x: 40, align: "left", size: 66, ...SIDE },
   { text: "te toman", at: 16.68, to: 17.16, y: 400, x: 40, align: "left", size: 70, ...SIDE },
   { text: "se haga", at: 18.22, to: 18.82, y: 400, x: 40, align: "left", size: 70, ...SIDE },
@@ -281,7 +289,7 @@ const FRONT: TxP[] = [
 // ───────── Composición ─────────
 export const Video: React.FC = () => {
   const t = useT();
-  const z = zoomAt(t);
+  const z = zoomAt(useCurrentFrame() / FPS);
   const flash = interpolate(t, [17.14, 17.2, 17.5], [0, 0.85, 0], clampX);
   return (
     <AbsoluteFill style={{ background: C.white }}>

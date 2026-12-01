@@ -10,6 +10,8 @@ W, H = 1080, 1920
 NMAX = 0  # se calcula abajo
 SUAVE = 0.2    # intensidad del suavizado de piel (0 a 1). 0.6 y 0.3 se veían demasiado suaves
 DIENTES = 1.0  # intensidad del blanqueado de dientes (0 a 1)
+REF_CARA = 173.0  # ancho de cara (px) del video de ChatGPT, donde se aprobó el nivel. El filtro se escala con el tamaño de la cara
+
 
 NMAX = len([f for f in os.listdir(matte_dir) if f.endswith('.png')]) - 1
 det = cv2.FaceDetectorYN.create(model, "", (W, H), 0.6, 0.3, 5000)
@@ -38,7 +40,13 @@ while True:
         y0, y1 = max(0, int(y - h * 0.4)), min(H, int(y + h * 1.9))
         x0, x1 = max(0, int(x - w * 0.8)), min(W, int(x + w * 1.8))
         crop = f[y0:y1, x0:x1]
-        sm = cv2.bilateralFilter(crop, 9, 30, 7)
+        # El mismo nivel visual en cualquier encuadre: en una cara 2.4 veces más grande el filtro actúa 2.4 veces más ancho
+        k = float(np.clip(w / REF_CARA, 1.0, 3.5))
+        if k > 1.05:
+            small = cv2.resize(crop, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA)
+            sm = cv2.resize(cv2.bilateralFilter(small, 9, 30, 7), (crop.shape[1], crop.shape[0]), interpolation=cv2.INTER_CUBIC)
+        else:
+            sm = cv2.bilateralFilter(crop, 9, 30, 7)
         mm = (m[y0:y1, x0:x1] * SUAVE)[..., None]
         f[y0:y1, x0:x1] = (crop * (1 - mm) + sm * mm).astype(np.uint8)
         # ── Dientes: entre las comisuras de la boca, solo pixeles claros y poco rosados ──
