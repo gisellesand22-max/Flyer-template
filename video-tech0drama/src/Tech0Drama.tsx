@@ -174,8 +174,7 @@ const SerieTitulo: React.FC<{ until: number }> = ({ until }) => {
   );
 };
 
-// ───────── Apertura (0 a 6 s): tú sobre el mapa con degradado. Es la portada ─────────
-const HER = 0.66; // tamaño de tu figura en la apertura
+// ───────── Títulos del inicio (0 a 6 s): sobre tu video con su fondo natural. Es la portada ─────────
 const Apertura: React.FC<{ opacity: number }> = ({ opacity }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -183,40 +182,20 @@ const Apertura: React.FC<{ opacity: number }> = ({ opacity }) => {
   const pin = t >= 0.66 && t <= 2.0;
   const pp = popAt(frame, fps, 0.66, 11);
   const po = interpolate(t, [1.86, 2.0], [0, 1], clampX);
-  // Al final tu figura crece hasta el tamaño completo y el mapa se desvanece: coincide con la toma de abajo
-  const her = interpolate(t, [5.4, 5.95], [HER, 1], { ...clampX, easing: ease });
-  const bgOp = interpolate(t, [5.5, 5.9], [1, 0], clampX);
   return (
     <AbsoluteFill style={{ opacity }}>
-      {/* Fondo: tu mapa con degradado de aqua profundo */}
-      <AbsoluteFill style={{ opacity: bgOp, background: C.deep }}>
-        <Img src={staticFile("mapa_trafico.png")} style={{ position: "absolute", left: -260, top: 0, height: 1920 }} />
-        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(11,94,102,0.9) 0%, rgba(11,94,102,0.94) 55%, rgba(11,94,102,0.99) 100%)" }} />
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 38% at 50% 62%, rgba(127,227,232,0.38) 0%, rgba(127,227,232,0) 100%)" }} />
-      </AbsoluteFill>
-      {/* Tú, un poco más chica, con el mapa alrededor */}
-      {/* Los costados se difuminan para que no se vean los bordes rectos del cuadro original */}
-      <AbsoluteFill
-        style={{
-          transform: `scale(${her})`, transformOrigin: "50% 100%",
-          WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%)",
-          maskImage: "linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%)",
-        }}
-      >
-        <Person />
-      </AbsoluteFill>
       {/* Títulos, estilo Tech 0 Drama: serie en blanco, nombre del video en aqua. La serie se queda 2 s más */}
       <SerieTitulo until={6.0} />
       <Scene a={0} b={4.1}>
-        <Tx text="Google Maps" at={0.1} to={4.1} y={290} size={150} grow={false} />
-        <Tx text="y el" at={0.1} to={4.1} y={500} x={290} align="left" size={64} weight={600} color={C.white} grow={false} />
-        <Tx text="TRÁFICO" at={0.1} to={4.1} y={480} x={420} align="left" size={96} pixel color={C.white} grow={false} />
+        <Tx text="Google Maps" at={0.1} to={4.1} y={236} size={150} grow={false} />
+        <Tx text="y el" at={0.1} to={4.1} y={420} x={290} align="left" size={64} weight={600} color={C.white} grow={false} />
+        <Tx text="TRÁFICO" at={0.1} to={4.1} y={400} x={420} align="left" size={96} pixel color={C.white} grow={false} />
       </Scene>
       {/* Logo oficial de Google Maps: entra cuando dices "Google Maps" y sale antes de la portada */}
       {pin && (
         <Img
           src={staticFile("logos/google_maps_pin.png")}
-          style={{ position: "absolute", left: 840, top: 600, height: 200, opacity: Math.min(1, pp * 2) * (1 - po), transform: `translateY(${(1 - pp) * 24}px)` }}
+          style={{ position: "absolute", left: 860, top: 380, height: 170, opacity: Math.min(1, pp * 2) * (1 - po), transform: `translateY(${(1 - pp) * 24}px)` }}
         />
       )}
     </AbsoluteFill>

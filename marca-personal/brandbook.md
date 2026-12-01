@@ -217,6 +217,10 @@ La serie se llama **ANOTHER DAY ANOTHER UPDATE** y se escribe siempre igual en t
 6. Ubicación segura: arriba en la zona de pared, debajo de la lámpara o de objetos oscuros. Evita pasar texto oscuro sobre tu cabello.
 7. Cuando entra un split screen, quita las palabras grandes de esos segundos para no tapar la captura.
 
+### Retoque (preset guardado)
+
+Suavizado de piel 0.2 y dientes 1.0, en cara y cuello. Es el nivel aprobado en "No es que ChatGPT sepa todo" y se usa en todos los videos. Detalle en `CLAUDE.md`.
+
 ### Movimiento (reglas)
 
 1. **Sin rebote:** el texto entra con aparición suave de 0.25 s subiendo 24 px con frenado, y sale con desvanecido de 0.2 s. No crece ni se encoge.
@@ -238,7 +242,7 @@ La serie se llama **ANOTHER DAY ANOTHER UPDATE** y se escribe siempre igual en t
 2. **Formato por defecto:** tú a pantalla completa con tu fondo natural. La serie va arriba a la derecha en aqua profundo, y el título del video va muy grande sobre tu ropa oscura en aqua, con una palabra en pixel.
 3. Ambos títulos se quedan visibles al inicio (hasta unos 4 segundos) para poder tomar la captura.
 4. Evita el pixel en la letra C de títulos grandes (se lee como O): usa Poppins.
-5. Opción solo si la pides: tu figura reducida sobre la imagen del tema (mapa) con degradado, como en el video Google Maps y el tráfico.
+5. **Nada de fondo azul, degradado ni mapa teñido.** El fondo del video se queda natural, también en la portada.
 
 ### Split screen (solo en algunas tomas)
 

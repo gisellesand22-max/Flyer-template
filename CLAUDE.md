@@ -18,6 +18,18 @@ Se escribe siempre exactamente así, en todos los videos de esta serie. Código 
 8. Si Giselle no dice la frase en el audio, aparece igual al inicio con los tiempos por defecto del componente.
 9. No se cambia el fondo del video: nada de fondo azul, tinte o degradado.
 
+### Estilo completo aprobado de esta serie (video CURP biométrica, versión 3, 1 de diciembre)
+
+Código de referencia: `video-curp/src/Curp.tsx`, componentes `SerieTitulo` y `Titulos`. Giselle a pantalla completa con su fondo natural y este orden de títulos:
+
+1. **Serie** (arriba a la derecha, aqua profundo): como en los puntos de arriba. Entra palabra por palabra cuando ella la dice.
+2. **Título del video** (abajo a la izquierda, sobre su ropa oscura, a 60 px del borde izquierdo), en aqua `#7FE3E8` con sombra suave:
+   1. Palabra principal en Poppins ExtraBold (Poppins 900) 290 px, a 925 px del borde superior. Ejemplo: "CURP".
+   2. Palabra de apoyo en fuente pixel 138 px, a 1190 px. Ejemplo: "biométrica,".
+   3. Frase final en Poppins Bold 90 px, a 1355 px. Ejemplo: "la tecnología detrás".
+3. Los dos títulos se quedan unos 4.4 segundos al inicio, para tomar la portada. Salen con desvanecido.
+4. Todo lo demás del video sigue las reglas generales de abajo: palabras clave alrededor, animaciones sobre ella, zoom suave, sin rebotes.
+
 ## Título de la serie: TECH 0 DRAMA
 
 Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una referencia de TikTok). Código de referencia: `video-chatgpt-no-sabe-todo/src/Sabe.tsx`, componente `Titulos`.
@@ -30,6 +42,7 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 2. Sombra suave detrás del texto (`0 2px 18px rgba(0,0,0,0.5)`) para que se lea sobre árboles o cielo.
 3. Aparece con desvanecido suave (sin rebote) y se queda unos 5 segundos al inicio, junto con el título del video, para tomar la portada.
 4. Si Giselle no dice "Tech 0 Drama" en el audio, no se sincroniza con la voz.
+5. La apertura va sobre su video con el fondo natural. No usar fondo azul, mapa ni degradado (en Google Maps y el tráfico se quitaron). Si su cabeza queda cerca de los títulos, se baja la palabra principal para que no tape su cara.
 
 ## Reglas generales de estilo (resumen)
 
@@ -42,4 +55,15 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 7. **Fondo: nunca teñir ni difuminar el fondo con color aqua.** Solo se puede cambiar el fondo si es una imagen (por ejemplo un mapa) y solo si Giselle lo pide. Por defecto el fondo de su video se queda natural.
 8. **Animaciones sin rebote.** El texto entra con aparición suave y sube un poco con frenado, y sale con desvanecido. No hay resortes ni efectos de salto, y el texto no crece ni se encoge.
 9. **Zoom suave y continuo.** Acercamiento lento y alejamiento suave. Nunca cambia de tamaño en los cortes ni da golpes de zoom en palabras clave.
-10. **Retoque (solo si lo pide):** suavizado de piel de cara y cuello, y dientes un poco más blancos, con `marca-personal/componentes/retoque.py`. Es suave y natural. No se retoca el cuerpo ni el fondo.
+10. **Retoque de piel y dientes: se aplica siempre con el preset guardado.** Es el nivel que Giselle aprobó en el video "No es que ChatGPT sepa todo" y se usa igual en todos sus videos, con `marca-personal/componentes/retoque.py`.
+
+## Presets (valores guardados)
+
+| Preset | Valor | Notas |
+|---|---|---|
+| Suavizado de piel (`SUAVE`) | **0.2** (escala de 0 a 1) | Un solo filtro bilateral (9, 30, 7), mezclado al 20% sobre cara y cuello. Más alto se ve demasiado suave: 0.6 y 0.3 fueron rechazados. |
+| Dientes (`DIENTES`) | **1.0** | Solo se aclaran los píxeles de dientes, con menos saturación y un poco más de brillo. |
+| Alcance | Cara y cuello, y dientes | No se retoca el cuerpo ni el fondo. |
+| Verificación | Diferencia media en la cara de unos 2.65 | Medida entre el video original y el retocado, en 5 cuadros. Si da un valor muy distinto, el nivel cambió. |
+
+Uso: `python3 scripts/retoque.py public/toma.mp4 public/matte modelo_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet.
