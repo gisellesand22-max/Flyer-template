@@ -17,35 +17,23 @@ const sh = (t: number) => (t >= 15.5 ? t - DELTA : t);
 const END = 27.3;
 
 // ───────── Zoom del video ─────────
-const SEG = [0, 2.38, 5.47, 11.02, 15.28, 16.57, 20.21, 22.04, 23.91, END];
-const PUNCH = [0.7, 1.7, 2.7, 3.8, 4.9, 6.8, 8.8, 10.7, 14.2, 14.8, 17.4, 19.1, 21.5, 23.5, 26.2].map(sh);
-const zoomAt = (t: number) => {
-  let seg = 0;
-  for (let i = 0; i < SEG.length - 1; i++) if (t >= SEG[i]) seg = i;
-  const local = (t - SEG[seg]) / (SEG[seg + 1] - SEG[seg]);
-  let z = (seg % 2 === 0 ? 1.0 : 1.14) + 0.05 * local;
-  for (const k of PUNCH) {
-    const d = t - k;
-    if (d >= 0) z += 0.08 * Math.min(d / 0.08, 1) * Math.exp(-Math.max(d - 0.08, 0) * 4);
-  }
-  return z;
-};
+// Suave y continuo: un solo encuadre, acercamiento lento y alejamiento suave. Sin saltos en los cortes.
+const zoomAt = (t: number) =>
+  interpolate(t, [0, 6.0, 12.0, 12.6, 19.0, 19.6, END], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
 
 // ───────── Texto ─────────
 type TxP = {
   text: string; at: number; to: number; y: number; size: number;
   x?: number; align?: "left" | "center" | "right"; pixel?: boolean; weight?: number; color?: string; grow?: boolean;
 };
-// Palabra que entra con zoom cuando la dices, crece despacio y sale con un zoom corto.
+// Palabra que entra con aparición suave y sube 24 px con frenado (sin rebote ni cambio de tamaño).
 const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pixel, weight = 900, color = C.aqua, grow = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
   const p = popAt(frame, fps, at);
-  const out = interpolate(t, [to - 0.14, to], [0, 1], clampX);
-  const g = grow ? 1 + 0.06 * ((t - at) / Math.max(to - at, 0.2)) : 1;
-  const sc = interpolate(p, [0, 1], [0.55, 1]) * g * (1 + 0.1 * out);
+  const out = interpolate(t, [to - 0.2, to], [0, 1], clampX);
   const pos: React.CSSProperties =
     align === "center" ? { left: 0, right: 0, textAlign: "center" } :
     align === "right" ? { right: 1080 - x, textAlign: "right" } : { left: x, textAlign: "left" };
@@ -53,7 +41,7 @@ const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pi
   return (
     <div
       style={{
-        position: "absolute", top: y, ...pos, opacity: Math.min(1, p * 2) * (1 - out), transform: `scale(${sc})`, transformOrigin: origin,
+        position: "absolute", top: y, ...pos, opacity: Math.min(1, p * 2) * (1 - out), transform: `translateY(${(1 - p) * 24}px)`, transformOrigin: origin, textShadow: color === C.deep ? undefined : "0 3px 20px rgba(0,0,0,0.5)",
         fontFamily: pixel ? PIXEL : POPPINS, fontWeight: pixel ? 700 : weight, fontSize: size, lineHeight: 1,
         letterSpacing: pixel ? 4 : -size * 0.03, color, whiteSpace: "nowrap",
       }}
@@ -80,7 +68,7 @@ const Pop: React.FC<{ at: number; to?: number; children: React.ReactNode; style?
   const p = popAt(frame, fps, at, 12);
   const out = interpolate(t, [to - 0.14, to], [0, 1], clampX);
   return (
-    <div style={{ ...style, opacity: Math.min(1, p * 2) * (1 - out), transform: `${style?.transform ?? ""} scale(${interpolate(p, [0, 1], [0.4, 1]) * (1 + 0.1 * out)})`, transformOrigin: style?.transformOrigin ?? "50% 50%" }}>
+    <div style={{ ...style, opacity: Math.min(1, p * 2) * (1 - out), transform: `${style?.transform ?? ""} translateY(${(1 - p) * 24}px)`, transformOrigin: style?.transformOrigin ?? "50% 50%" }}>
       {children}
     </div>
   );
@@ -169,8 +157,25 @@ const Celular: React.FC = () => {
   );
 };
 
+// Serie "TECH 0 DRAMA" en blanco, centrada arriba (regla de CLAUDE.md)
+const SerieTitulo: React.FC<{ until: number }> = ({ until }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t > until) return null;
+  const p = popAt(frame, fps, 0.0);
+  const out = interpolate(t, [until - 0.2, until], [1, 0], clampX);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 16, whiteSpace: "nowrap", lineHeight: 1, opacity: Math.min(p, out), transform: `translateY(${(1 - p) * 24}px)`, textShadow: "0 2px 18px rgba(0,0,0,0.5)" }}>
+      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 46, letterSpacing: 8, color: C.white }}>TECH</span>
+      <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 70, color: C.white }}>0</span>
+      <span style={{ fontFamily: POPPINS, fontWeight: 700, fontSize: 46, letterSpacing: 8, color: C.white }}>DRAMA</span>
+    </div>
+  );
+};
+
 // ───────── Apertura (0 a 6 s): tú sobre el mapa con degradado. Es la portada ─────────
-const HER = 0.7; // tamaño de tu figura en la apertura
+const HER = 0.66; // tamaño de tu figura en la apertura
 const Apertura: React.FC<{ opacity: number }> = ({ opacity }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -190,12 +195,6 @@ const Apertura: React.FC<{ opacity: number }> = ({ opacity }) => {
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 60% 38% at 50% 62%, rgba(127,227,232,0.38) 0%, rgba(127,227,232,0) 100%)" }} />
       </AbsoluteFill>
       {/* Tú, un poco más chica, con el mapa alrededor */}
-      {/* La serie crece y llena el espacio: 2 segundos extras (segundos 4 a 6). Va detrás de ti */}
-      <Scene a={3.95} b={6.0}>
-        <Tx text="TECH" at={4.0} to={6.0} y={80} size={220} />
-        <Tx text="0" at={4.2} to={6.0} y={300} size={230} pixel />
-        <Tx text="DRAMA" at={4.4} to={6.0} y={520} size={200} />
-      </Scene>
       {/* Los costados se difuminan para que no se vean los bordes rectos del cuadro original */}
       <AbsoluteFill
         style={{
@@ -206,21 +205,18 @@ const Apertura: React.FC<{ opacity: number }> = ({ opacity }) => {
       >
         <Person />
       </AbsoluteFill>
-      {/* Título del video y serie */}
+      {/* Títulos, estilo Tech 0 Drama: serie en blanco, nombre del video en aqua. La serie se queda 2 s más */}
+      <SerieTitulo until={6.0} />
       <Scene a={0} b={4.1}>
-        <Tx text="TECH" at={0.05} to={4.1} y={128} x={80} align="left" size={96} weight={800} grow={false} />
-        <Tx text="0" at={0.2} to={4.1} y={100} x={338} align="left" size={176} pixel grow={false} />
-        <Tx text="DRAMA" at={0.35} to={4.1} y={128} x={500} align="left" size={96} weight={800} grow={false} />
-        <Tx text="Google" at={0.66} to={4.1} y={265} x={80} align="left" size={190} grow={false} />
-        <Tx text="Maps" at={0.98} to={4.1} y={440} x={80} align="left" size={190} grow={false} />
-        <Tx text="y el" at={1.5} to={4.1} y={650} x={80} align="left" size={64} weight={600} grow={false} />
-        <Tx text="TRÁFICO" at={1.66} to={4.1} y={632} x={190} align="left" size={118} pixel grow={false} />
+        <Tx text="Google Maps" at={0.1} to={4.1} y={290} size={150} grow={false} />
+        <Tx text="y el" at={0.1} to={4.1} y={500} x={290} align="left" size={64} weight={600} color={C.white} grow={false} />
+        <Tx text="TRÁFICO" at={0.1} to={4.1} y={480} x={420} align="left" size={96} pixel color={C.white} grow={false} />
       </Scene>
       {/* Logo oficial de Google Maps: entra cuando dices "Google Maps" y sale antes de la portada */}
       {pin && (
         <Img
           src={staticFile("logos/google_maps_pin.png")}
-          style={{ position: "absolute", left: 770, top: 470, height: 240, opacity: Math.min(1, pp * 2) * (1 - po), transform: `scale(${interpolate(pp, [0, 1], [0.3, 1]) * (1 + 0.15 * po)}) rotate(${interpolate(pp, [0, 1], [-25, 0])}deg)` }}
+          style={{ position: "absolute", left: 840, top: 600, height: 200, opacity: Math.min(1, pp * 2) * (1 - po), transform: `translateY(${(1 - pp) * 24}px)` }}
         />
       )}
     </AbsoluteFill>
@@ -268,7 +264,7 @@ const MapaRojo: React.FC = () => {
   const pop = popAt(Math.round(t * FPS), FPS, 10.0, 16);
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 100, top: 60, width: 880, height: 880, borderRadius: 36, overflow: "hidden", transform: `scale(${interpolate(pop, [0, 1], [0.9, 1])})` }}>
+      <div style={{ position: "absolute", left: 100, top: 60, width: 880, height: 880, borderRadius: 36, overflow: "hidden", opacity: pop }}>
         <Img src={staticFile("mapa_trafico.png")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${sc})`, transformOrigin: "44% 52%" }} />
       </div>
       <Tx text="ROJO" at={10.66} to={11.1} y={745} size={190} pixel color={C.deep} />
@@ -328,7 +324,6 @@ export const Video: React.FC = () => {
       <AbsoluteFill style={{ transform: `translateY(${730 * s}px)`, clipPath: `inset(${270 * s}px 0 0 0)` }}>
         <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "486px 600px" }}>
           <Base />
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(11,94,102,0.62) 0%, rgba(11,94,102,0.5) 100%)" }} />
           {!inSplit && BEHIND_S.map((w, i) => <Tx key={i} {...w} />)}
           <Person />
         </AbsoluteFill>

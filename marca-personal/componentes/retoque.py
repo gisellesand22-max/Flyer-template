@@ -2,13 +2,16 @@
 # Uso: python3 scripts/retoque.py public/toma.mp4 public/matte yunet.onnx public/toma_retoque.mp4
 # El modelo YuNet (detector de caras) se baja de https://huggingface.co/opencv/face_detection_yunet
 import sys, subprocess
+import os
 import numpy as np, cv2
 from PIL import Image
 src, matte_dir, model, out = sys.argv[1:5]
 W, H = 1080, 1920
-SUAVE = 0.6    # intensidad del suavizado de piel (0 a 1)
+NMAX = 0  # se calcula abajo
+SUAVE = 0.2    # intensidad del suavizado de piel (0 a 1). 0.6 y 0.3 se veían demasiado suaves
 DIENTES = 1.0  # intensidad del blanqueado de dientes (0 a 1)
 
+NMAX = len([f for f in os.listdir(matte_dir) if f.endswith('.png')]) - 1
 det = cv2.FaceDetectorYN.create(model, "", (W, H), 0.6, 0.3, 5000)
 rd = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
 wr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", src,
@@ -26,7 +29,7 @@ while True:
     if prev is not None:
         x, y, w, h = prev[:4]
         # ── Piel: elipse que cubre cara y cuello, solo color de piel y solo dentro de tu figura ──
-        a = np.array(Image.open(f"{matte_dir}/{min(n, 805):04d}.png").split()[3], dtype=np.float32) / 255.0
+        a = np.array(Image.open(f"{matte_dir}/{min(n, NMAX):04d}.png").split()[3], dtype=np.float32) / 255.0
         ell = np.zeros((H, W), np.float32)
         cv2.ellipse(ell, (int(x + w / 2), int(y + h * 0.62)), (int(w * 0.66), int(h * 0.85)), 0, 0, 360, 1.0, -1)
         ycc = cv2.cvtColor(f, cv2.COLOR_BGR2YCrCb)
@@ -35,7 +38,7 @@ while True:
         y0, y1 = max(0, int(y - h * 0.4)), min(H, int(y + h * 1.9))
         x0, x1 = max(0, int(x - w * 0.8)), min(W, int(x + w * 1.8))
         crop = f[y0:y1, x0:x1]
-        sm = cv2.bilateralFilter(cv2.bilateralFilter(crop, 9, 38, 9), 9, 30, 7)
+        sm = cv2.bilateralFilter(crop, 9, 30, 7)
         mm = (m[y0:y1, x0:x1] * SUAVE)[..., None]
         f[y0:y1, x0:x1] = (crop * (1 - mm) + sm * mm).astype(np.uint8)
         # ── Dientes: entre las comisuras de la boca, solo pixeles claros y poco rosados ──

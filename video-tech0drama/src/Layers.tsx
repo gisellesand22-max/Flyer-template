@@ -3,7 +3,7 @@ import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from "
 import { FRAMES } from "./brand";
 
 const vid = (muted = false) => (
-  <OffthreadVideo muted={muted} src={staticFile("toma.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+  <OffthreadVideo muted={muted} src={staticFile("toma_retoque.mp4")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
 );
 
 // Video completo (con audio)
