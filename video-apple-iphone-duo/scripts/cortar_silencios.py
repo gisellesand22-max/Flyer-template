@@ -4,8 +4,10 @@ import subprocess, sys, json
 src, out = sys.argv[1], sys.argv[2]
 # Tramos con voz (ffmpeg silencedetect, -32 dB, pausas de 0.3 s o más), con 0.06 s de margen por lado.
 # Se quitaron: la primera toma del gancho "Apple por fin va a vender piezas de sus productos" (original 0.77 a 3.74),
+# el primer "Se te rompió" (original 12.04 a 12.92), el arranque falso "Para el ex-" (23.90 a 24.40),
+# el primer "después" de "25 días después, después de su lanzamiento" (37.02 a 37.25),
 # la primera toma de "Para el iPhone Duo hay pantalla exterior" (24.87 a 26.83) y las pausas, incluida una de 10 s (38.2 a 48.4).
-segs = [(4.13,8.39),(12.04,19.28),(19.60,21.50),(21.86,24.40),(28.33,33.11),(33.42,38.29),(48.36,50.61)]
+segs = [(4.13,8.39),(12.92,19.28),(19.60,21.50),(21.86,23.90),(28.33,33.11),(33.42,37.02),(37.25,38.29),(48.36,50.61)]
 n=len(segs); f=[]
 f.append(f"[0:v]fps=30,scale=1080:1920,format=yuv420p,split={n}"+"".join(f"[v{i}]" for i in range(n)))
 f.append(f"[0:a:0]aformat=sample_rates=48000:channel_layouts=stereo,asplit={n}"+"".join(f"[a{i}]" for i in range(n)))

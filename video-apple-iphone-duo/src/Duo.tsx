@@ -7,13 +7,22 @@ import { Base, Person } from "./Layers";
 // Tiempos en segundos del video ya cortado (27.9 s). Sin rebotes, zoom suave y continuo.
 const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const easeOut = Easing.out(Easing.cubic);
-const useT = () => useCurrentFrame() / FPS;
-const END = 27.9;
-const T_TITLES = 5.6; // los dos títulos se quedan hasta aquí (ella dice la serie entre 2.7 y 4.2)
+// Se quitaron cuatro repeticiones del audio. Todos los tiempos de este archivo están escritos en la línea de tiempo
+// anterior a los cortes; `aViejo` convierte el tiempo real del video nuevo a esa línea de tiempo.
+//   1. primer "Se te rompió" (0.88 s, en el segundo 4.26)
+//   2. arranque falso "Para el ex-" (0.50 s, en el segundo 14.56 del video nuevo)
+//   3. primer "después" de "25 días después, después de su lanzamiento" (0.23 s, en el 22.94)
+const CORTES: [number, number][] = [[4.26, 0.88], [14.56, 0.5], [22.94, 0.23]];
+const aViejo = (t: number) => t + CORTES.reduce((acc, [c, L]) => acc + (t >= c ? L : 0), 0);
+const frameViejo = (f: number) => aViejo(f / FPS) * FPS;
+// Segundo real del video nuevo en que aparece algo escrito en la línea de tiempo vieja
+const aNuevo = (t: number) => t - ([[5.14, 0.88], [15.94, 0.5], [24.55, 0.23]] as [number, number][]).reduce((acc, [fin, L]) => acc + (t >= fin ? L : 0), 0);
+const END = 26.23;
+const T_TITLES = 5.9; // (línea vieja) los dos títulos se quedan hasta aquí: unos 0.8 s después de que ella termina la serie
 
 // ───────── Zoom suave y continuo ─────────
 const zoomAt = (t: number) =>
-  interpolate(t, [0, 5.4, 13.0, 13.6, 21.0, 21.6, END], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
+  interpolate(t, [0, 5.4, 12.1, 12.7, 20.0, 20.6, END], [1.0, 1.0, 1.07, 1.0, 1.07, 1.0, 1.06], { ...clampX, easing: Easing.inOut(Easing.sin) });
 
 // ───────── Texto ─────────
 type TxP = {
@@ -22,7 +31,7 @@ type TxP = {
 };
 // Aparición suave y sube 24 px con frenado (sin rebote ni cambio de tamaño). Sale con desvanecido.
 const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pixel, weight = 900, color = C.aqua }) => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
@@ -47,7 +56,7 @@ const Tx: React.FC<TxP> = ({ text, at, to, y, size, x = 40, align = "center", pi
 
 // Serie en dos filas, arriba a la derecha, aqua profundo. Cada palabra entra cuando ella la dice.
 const SerieTitulo: React.FC<{ t1: number[]; until: number }> = ({ t1, until }) => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t > until) return null;
@@ -84,7 +93,7 @@ const Titulo: React.FC = () => (
 // ───────── Tarjetas con fotos y videos de Apple, con movimiento suave de "celular en la mano" ─────────
 type CardP = { at: number; to: number; kind: "video" | "img"; src: string; w?: number; cx?: number; cy?: number; ph?: number; ratio?: number };
 const Card: React.FC<CardP> = ({ at, to, kind, src, w = 860, cx = 540, cy = 1360, ph = 0, ratio = 16 / 9 }) => {
-  const frame = useCurrentFrame();
+  const frame = frameViejo(useCurrentFrame());
   const { fps } = useVideoConfig();
   const t = frame / fps;
   if (t < at || t > to) return null;
@@ -103,7 +112,7 @@ const Card: React.FC<CardP> = ({ at, to, kind, src, w = 860, cx = 540, cy = 1360
       }}
     >
       {kind === "video" ? (
-        <Sequence from={Math.round(at * FPS)} layout="none">
+        <Sequence from={Math.round(aNuevo(at) * FPS)} layout="none">
           <OffthreadVideo muted src={staticFile(`apple/${src}`)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         </Sequence>
       ) : (
@@ -116,7 +125,7 @@ const Card: React.FC<CardP> = ({ at, to, kind, src, w = 860, cx = 540, cy = 1360
 // ───────── Ilustraciones sobre ti (línea aqua) ─────────
 const A = C.aqua, DK = "rgba(11,94,102,0.6)";
 const Ov: React.FC<{ at: number; to: number; size?: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ at, to, size = 380, cx = 540, cy = 1300, children }) => {
-  const t = useT();
+  const t = aViejo(useCurrentFrame() / FPS);
   if (t < at || t > to) return null;
   const a = easeOut(interpolate(t, [at, at + 0.3], [0, 1], clampX));
   const out = interpolate(t, [to - 0.25, to], [1, 0], clampX);
@@ -169,13 +178,12 @@ const BEHIND: TxP[] = [
   { text: "cámara", at: 19.52, to: 20.0, y: BY, size: 250 },
   { text: "trasero", at: 20.36, to: 20.9, y: BY, size: 250 },
   { text: "rápidas", at: 21.6, to: 22.2, y: BY, size: 250 },
-  { text: "25", at: 23.64, to: 24.44, y: BY - 20, size: 340, pixel: true },
+  { text: "25", at: 23.64, to: 24.3, y: BY - 20, size: 340, pixel: true },
   { text: "lanzamiento", at: 25.04, to: 25.7, y: BY + 20, size: 160 },
   { text: "celular", at: 27.3, to: 27.9, y: BY, size: 260 },
 ];
 const SIDE = { color: C.deep, weight: 700 } as const;
 const FRONT: TxP[] = [
-  { text: "se te rompió", at: 4.74, to: 5.6, y: 400, x: 40, align: "left", size: 66, ...SIDE },
   { text: "pantalla", at: 5.92, to: 6.7, y: 100, size: 170 , color: C.mid },
   { text: "iPhone", at: 6.48, to: 7.3, y: 400, x: 40, align: "left", size: 70, ...SIDE },
   { text: "vender", at: 8.0, to: 8.7, y: 100, size: 170 , color: C.mid },
@@ -184,7 +192,7 @@ const FRONT: TxP[] = [
   { text: "Service", at: 10.66, to: 11.5, y: 270, size: 160, pixel: true , color: C.mid },
   { text: "Apple vende", at: 11.7, to: 12.7, y: 100, size: 120 , color: C.mid },
   { text: "herramientas", at: 13.68, to: 14.4, y: 100, size: 150 , color: C.mid },
-  { text: "reparación", at: 14.92, to: 15.6, y: 100, size: 160 , color: C.mid },
+  { text: "reparación", at: 14.92, to: 15.4, y: 100, size: 160, color: C.mid },
   { text: "pantalla", at: 16.92, to: 17.9, y: 100, size: 140 , color: C.mid },
   { text: "pantalla", at: 17.98, to: 18.9, y: 100, size: 140 , color: C.mid },
   { text: "BATERÍAS", at: 18.92, to: 19.5, y: 100, size: 110, pixel: true , color: C.mid },
@@ -192,15 +200,16 @@ const FRONT: TxP[] = [
   { text: "las más", at: 21.14, to: 21.6, y: 400, x: 40, align: "left", size: 70, ...SIDE },
   { text: "a la venta", at: 22.86, to: 23.4, y: 100, size: 150 , color: C.mid },
   { text: "días", at: 24.1, to: 24.9, y: 440, x: 1040, align: "right", size: 120 , color: C.mid },
-  { text: "después de su", at: 24.44, to: 25.04, y: 400, x: 40, align: "left", size: 66, ...SIDE },
+  { text: "después de su", at: 24.56, to: 25.04, y: 400, x: 40, align: "left", size: 66, ...SIDE },
   { text: "No sé", at: 25.74, to: 26.3, y: 100, size: 150 , color: C.mid },
   { text: "te animarías", at: 26.48, to: 27.14, y: 100, size: 150 , color: C.mid },
 ];
 
 // ───────── Composición ─────────
 export const Video: React.FC = () => {
-  const t = useT();
-  const z = zoomAt(t);
+  const tr = useCurrentFrame() / FPS; // tiempo real del video nuevo
+  const t = aViejo(tr); // tiempo en la línea vieja, donde están escritos los eventos
+  const z = zoomAt(tr);
   return (
     <AbsoluteFill style={{ background: C.white }}>
       {/* Tú a pantalla completa con tu fondo natural; las palabras gigantes van detrás de tu cabeza */}
@@ -213,7 +222,7 @@ export const Video: React.FC = () => {
       {t > T_TITLES && FRONT.map((w, i) => <Tx key={i} {...w} />)}
 
       {/* Fotos y videos del iPhone Duo (sitio oficial de Apple) */}
-      <Card at={5.8} to={7.4} kind="video" src="c_interior.mp4" ph={0} />
+      <Card at={6.0} to={7.4} kind="video" src="c_interior.mp4" ph={0} />
       <Card at={7.5} to={9.85} kind="video" src="c_interno.mp4" ph={1.4} />
       <Card at={16.85} to={17.92} kind="video" src="c_exterior.mp4" w={760} ph={0.6} />
       <Card at={17.96} to={18.88} kind="video" src="c_interior.mp4" w={760} ph={2.1} />
@@ -224,7 +233,7 @@ export const Video: React.FC = () => {
       {/* Ilustraciones sobre ti */}
       <Ov at={11.9} to={13.0}><Llave /></Ov>
       <Ov at={13.7} to={14.45}><Desarmador /></Ov>
-      <Ov at={14.45} to={15.5}><Manual /></Ov>
+      <Ov at={14.45} to={15.4}><Manual /></Ov>
 
       {/* Títulos del inicio: la serie se escribe cuando ella la dice */}
       <SerieTitulo t1={[2.7, 2.92, 3.48, 3.7]} until={T_TITLES} />

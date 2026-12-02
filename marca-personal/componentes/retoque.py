@@ -6,9 +6,12 @@ import os
 import numpy as np, cv2
 from PIL import Image
 src, matte_dir, model, out = sys.argv[1:5]
+SUAVE_ARG = float(sys.argv[5]) if len(sys.argv) > 5 else None  # opcional: reemplaza el nivel guardado solo para este video
 W, H = 1080, 1920
 NMAX = 0  # se calcula abajo
 SUAVE = 0.2    # intensidad del suavizado de piel (0 a 1). 0.6 y 0.3 se veían demasiado suaves
+if SUAVE_ARG is not None:
+    SUAVE = SUAVE_ARG
 DIENTES = 1.0  # intensidad del blanqueado de dientes (0 a 1)
 REF_CARA = 173.0  # ancho de cara (px) del video de ChatGPT, donde se aprobó el nivel. El filtro se escala con el tamaño de la cara
 
