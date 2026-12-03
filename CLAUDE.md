@@ -67,3 +67,12 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 | Alcance | Cara y cuello, y dientes | No se retoca el cuerpo ni el fondo. |
 
 Uso: `python3 scripts/retoque.py public/toma.mp4 public/matte modelo_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet. Si Giselle dice que se ve con mucha textura o muy plástica, se ajusta `SUAVE` (por ejemplo 0.3 más suave, 0.15 menos) y se guarda aquí.
+
+## Hashtags de Giselle (guardados el 3 de diciembre)
+
+Cuando Giselle pida textos o captions para publicar, usa estos hashtags como base, junto con los del tema del video y el de su serie:
+
+1. **Base fija:** `#technology #ia #vibecoding #claude`
+2. **Serie:** `#AnotherDayAnotherUpdate` para esa serie y `#Tech0Drama` para Tech 0 Drama.
+3. **Del tema:** 1 o 2 etiquetas específicas del video (por ejemplo `#GoogleMaps`, `#CURP`, `#iPhoneDuo`).
+4. Los textos de publicación salen solo de lo que Giselle dice en el video. Sin guiones largos y sin datos inventados. Si algo del audio no está claro (un año, un nombre), pregúntale.
