@@ -76,3 +76,18 @@ Cuando Giselle pida textos o captions para publicar, usa estos hashtags como bas
 2. **Serie:** `#AnotherDayAnotherUpdate` para esa serie y `#Tech0Drama` para Tech 0 Drama.
 3. **Del tema:** 1 o 2 etiquetas específicas del video (por ejemplo `#GoogleMaps`, `#CURP`, `#iPhoneDuo`).
 4. Los textos de publicación salen solo de lo que Giselle dice en el video. Sin guiones largos y sin datos inventados. Si algo del audio no está claro (un año, un nombre), pregúntale.
+
+## Título del video: estilo gigante (aprobado por Giselle el 4 de diciembre)
+
+Referencia: una captura de TikTok con la palabra "my claude dashboard" enorme. Aplica al TÍTULO DEL VIDEO en todas las series. El título de la serie sigue siendo el de cada serie, arriba. Código de referencia: `video-wearable-sin-pantalla/src/Wear.tsx`, componente `Titulo`.
+
+1. Minúsculas, en 2 a 4 líneas apiladas, con muy poco espacio entre líneas (interlineado 0.9).
+2. Mega grande: cada línea llega casi de borde a borde, con **60 px de margen a cada lado**. Poppins Black (900), aqua `#7FE3E8`, interletrado de -3.5% del tamaño. Ejemplo (video wearable): "wearable" 200 px, "sin" 270 px, "suscripción" 160 px.
+3. Sombra suave (`0 3px 22px rgba(0,0,0,0.5)`) para que se lea sobre su ropa clara.
+4. **Sin estrellas ni elementos extras.** No se pone en pixel: en tamaño grande la S pixel se lee mal.
+5. Va abajo, sobre su ropa, debajo de la cara (arriba de 1010 px en una toma como esta). Se ajusta para no tapar la cara ni salirse de los márgenes.
+6. Cada línea entra cuando ella dice la palabra, con aparición suave y sube 24 px, sin rebote. Se queda hasta unos 4.5 segundos, para la portada.
+
+## Serie TECH DONE GOOD (propuesta del 4 de diciembre, falta que Giselle la apruebe)
+
+Dos filas arriba a la derecha, como ANOTHER DAY: `TECH` (Poppins 800, 74 px) + `DONE` (pixel 110 px) y debajo `GOOD` (Poppins 800, 74 px), alineadas a la derecha, aqua profundo `#0B5E66`, fila 1 a 80 px y fila 2 a 200 px del borde superior. Se quedan hasta unos 4.5 segundos junto con el título.
