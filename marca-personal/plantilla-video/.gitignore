@@ -1,0 +1,8 @@
+node_modules/
+assets/
+public/*.mp4
+public/matte/
+public/apple/
+output/*.mp4
+output/prueba/
+out/

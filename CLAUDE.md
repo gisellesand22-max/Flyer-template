@@ -55,7 +55,7 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 7. **Fondo: nunca teñir ni difuminar el fondo con color aqua.** Solo se puede cambiar el fondo si es una imagen (por ejemplo un mapa) y solo si Giselle lo pide. Por defecto el fondo de su video se queda natural.
 8. **Animaciones sin rebote.** El texto entra con aparición suave y sube un poco con frenado, y sale con desvanecido. No hay resortes ni efectos de salto, y el texto no crece ni se encoge.
 9. **Zoom suave y continuo.** Acercamiento lento y alejamiento suave. Nunca cambia de tamaño en los cortes ni da golpes de zoom en palabras clave.
-10. **Retoque de piel y dientes: se aplica siempre con el preset guardado.** Es el nivel que Giselle aprobó en el video "No es que ChatGPT sepa todo" y se usa igual en todos sus videos, con `marca-personal/componentes/retoque.py`.
+10. **Retoque de piel y dientes: se aplica siempre con el preset guardado.** Es el nivel que Giselle aprobó en el video "No es que ChatGPT sepa todo" y se usa igual en todos sus videos, con `marca-personal/pipeline/retoque.py`.
 
 ## Presets (valores guardados)
 
@@ -66,7 +66,7 @@ Se escribe siempre así (estilo aprobado el 1 de diciembre, tomado de una refere
 | Dientes (`DIENTES`) | **1.0** | Solo se aclaran los píxeles de dientes, con menos saturación y un poco más de brillo. |
 | Alcance | Cara y cuello, y dientes | No se retoca el cuerpo ni el fondo. |
 
-Uso: `python3 scripts/retoque.py public/toma.mp4 public/matte modelo_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet. Si Giselle dice que se ve con mucha textura o muy plástica, se ajusta `SUAVE` (por ejemplo 0.3 más suave, 0.15 menos) y se guarda aquí.
+Uso: `python3 marca-personal/pipeline/retoque.py public/toma.mp4 public/matte marca-personal/modelos/face_detection_yunet.onnx public/toma_retoque.mp4`. Detector de caras YuNet, que se baja de https://huggingface.co/opencv/face_detection_yunet. Si Giselle dice que se ve con mucha textura o muy plástica, se ajusta `SUAVE` (por ejemplo 0.3 más suave, 0.15 menos) y se guarda aquí.
 
 ## Hashtags de Giselle (guardados el 3 de diciembre)
 
@@ -98,3 +98,7 @@ Dos filas arriba a la derecha, como ANOTHER DAY: `TECH` (Poppins 800, 74 px) + `
 2. **Iconos de iPhone: solo los reales.** No dibujar iconos que imiten apps de Apple (Ajustes, Teléfono, Apps). Se usan capturas reales de su iPhone, recortadas como stickers con borde blanco y esquinas redondeadas. Si faltan, se le piden y mientras tanto los pasos van en texto.
 3. **Privacidad:** los números de teléfono de las capturas se difuminan con un desenfoque neutro (nunca aqua) hasta que no se puedan leer.
 4. Texto de la serie sobre fondo oscuro arriba (techo, árboles): aqua `#7FE3E8` con sombra, no aqua profundo.
+
+## Flujo automático de edición (9 de diciembre)
+
+Para cada video nuevo se usa la skill `editar-video` (`.claude/skills/editar-video/SKILL.md`), con los scripts de `marca-personal/pipeline/` y la plantilla `marca-personal/plantilla-video/`, que arma todo desde un `guion.json`. Hay tres puntos de revisión con Giselle: guion, video final y hora de publicación en Buffer. Los modelos de silueta y de caras están en `marca-personal/modelos/`.
