@@ -5,10 +5,11 @@ gancho, contenido, out = sys.argv[1:4]
 # (archivo, inicio, fin) en segundos del original, con 0.05 s de margen por lado.
 # Quitados del contenido: la falsa salida "tú y..." con su pausa (12.86 a 14.34),
 # el primer intento de los pasos "Abre Ajustes, entra en Apps y luego..." (17.94 a 22.74),
-# el ruido final que la transcripción leyó como "Gracias por ver el video" (44.65 en adelante) y todas las pausas de 0.25 s o más.
+# el final "gracias a que registré mi línea" (42.87 a 44.65, a petición de Giselle), el ruido final que la transcripción leyó
+# como "Gracias por ver el video" y todas las pausas de 0.25 s o más.
 segs = [(0,0.82,6.82),
         (1,0.66,6.14),(1,7.79,9.19),(1,9.71,12.86),(1,14.34,16.55),(1,16.89,17.94),
-        (1,22.74,29.31),(1,31.11,35.31),(1,35.67,42.31),(1,42.87,44.65)]
+        (1,22.74,29.31),(1,31.11,35.31),(1,35.67,42.31)]
 n=len(segs); f=[]
 for i in (0,1):
     cnt=sum(1 for s in segs if s[0]==i)

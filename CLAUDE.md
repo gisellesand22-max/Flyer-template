@@ -91,3 +91,10 @@ Referencia: una captura de TikTok con la palabra "my claude dashboard" enorme. A
 ## Serie TECH DONE GOOD (propuesta del 4 de diciembre, falta que Giselle la apruebe)
 
 Dos filas arriba a la derecha, como ANOTHER DAY: `TECH` (Poppins 800, 74 px) + `DONE` (pixel 110 px) y debajo `GOOD` (Poppins 800, 74 px), alineadas a la derecha, aqua profundo `#0B5E66`, fila 1 a 80 px y fila 2 a 200 px del borde superior. Se quedan hasta unos 4.5 segundos junto con el título.
+
+## Stickers y capturas (reglas de Giselle, 9 de diciembre)
+
+1. **Siempre derechos.** Ningún sticker, captura o tarjeta se inclina ni se gira. Solo pueden aparecer con desvanecido y flotar un poco hacia arriba y abajo. (La inclinación con perspectiva que se usó en videos anteriores ya no se usa.)
+2. **Iconos de iPhone: solo los reales.** No dibujar iconos que imiten apps de Apple (Ajustes, Teléfono, Apps). Se usan capturas reales de su iPhone, recortadas como stickers con borde blanco y esquinas redondeadas. Si faltan, se le piden y mientras tanto los pasos van en texto.
+3. **Privacidad:** los números de teléfono de las capturas se difuminan con un desenfoque neutro (nunca aqua) hasta que no se puedan leer.
+4. Texto de la serie sobre fondo oscuro arriba (techo, árboles): aqua `#7FE3E8` con sombra, no aqua profundo.
