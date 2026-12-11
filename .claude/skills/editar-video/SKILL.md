@@ -11,9 +11,21 @@ Hay **3 puntos de revisión**. No sigas al siguiente sin la aprobación de Gisel
 
 ## Entrada
 
-Giselle manda un link de Drive o un archivo, y dice serie y título. Si el archivo se llama `SERIE__título.mov`, de ahí salen. Series: `ANOTHER DAY ANOTHER UPDATE`, `TECH 0 DRAMA`, `TECH DONE GOOD`. Si falta la serie o el título, pregunta.
+Los videos viven en la carpeta de Drive "GISELLE CONTEN" (ID `1vVihXmPlPFo-zHW8AYtgbKVRRjB1-X0w`), con una subcarpeta por serie. La serie sale de la subcarpeta donde Giselle sube el video:
 
-Descarga de Drive: `curl -L -o assets/contenido.mov "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`. Si hay dos archivos (gancho y contenido), pregunta el orden o usa la hora de grabación del nombre.
+| Subcarpeta | ID | Serie |
+|---|---|---|
+| ANOTHER DAY ANOTHER UPDATE | `1u1A-VTetSAaG5zTbj_Az1Qn_VWgGpVXQ` | `ANOTHER DAY ANOTHER UPDATE` |
+| TECH 0 DRAMA | `1VsUEBshdOvJY239wmYIWtK_X7ub5bdoA` | `TECH 0 DRAMA` |
+| TECH DONE GOOD | `1aoRJd9pDeBCeaQSpRIDIPE5cN3W8hSP5` | `TECH DONE GOOD` |
+
+No hay tarea programada: Giselle avisa en el chat cuando sube algo ("subí un video"). Entonces busca los archivos nuevos con `search_files` (`'<ID de la subcarpeta>' in parents`, ordenados por fecha de modificación) y empieza por el paso 1. Si el video está fuera de una subcarpeta, pregunta la serie.
+
+El título sale de lo que dice el video: propón uno y apruébalo con ella en el punto de revisión 1. Si renombró el archivo con el título, usa ese nombre tal cual. El nombre que pone el iPhone (primeras palabras del audio) no sirve como título. Nunca publiques un título que ella no haya visto.
+
+Si subió un gancho y el contenido del mismo video, el nombre indica el orden (`1 gancho`, `2 contenido`); si no, pregunta o usa la hora de grabación del nombre.
+
+Descarga de Drive: `curl -L -o assets/contenido.mov "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
 
 ## Pasos
 
@@ -47,7 +59,3 @@ Descarga de Drive: `curl -L -o assets/contenido.mov "https://drive.usercontent.g
 3. Carga el esquema de `create_post` con ToolSearch y crea una publicación por canal (TikTok, YouTube Shorts, Facebook Reels, según los canales conectados) con el video por `id`.
 4. Modo programado con `dueAt` en la zona horaria de la cuenta, siempre en el futuro respecto de `currentTime`.
 5. Informa a Giselle qué quedó programado, en qué red y a qué hora.
-
-## Detección de videos nuevos (opcional)
-
-Una tarea programada (`create_trigger`, con una sesión nueva en cada ejecución) revisa una carpeta fija de Drive con `search_files`, ignora los archivos ya listados en `marca-personal/procesados.json` y empieza por el paso 1. Revisa como mínimo cada hora y se detiene en cada punto de revisión para avisar a Giselle. Se activa solo si ella lo pide.
