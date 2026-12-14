@@ -1,5 +1,5 @@
 import React from "react";
-import { Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FPS, PIXEL, POPPINS, popAt } from "./brand";
 import anchos from "./anchos_poppins900.json";
 
@@ -164,6 +164,26 @@ export const Paso: React.FC<{ n: number; texto: string; at: number; to: number; 
     <div style={{ position: "absolute", left: 60, top: y, opacity: op, transform: `translateY(${dy}px)`, display: "flex", alignItems: "baseline", gap: 26, textShadow: SH, color: C.aqua, whiteSpace: "nowrap" }}>
       <span style={{ fontFamily: PIXEL, fontWeight: 700, fontSize: 84, lineHeight: 1 }}>{n}</span>
       <span style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 66, lineHeight: 1, letterSpacing: -1.5 }}>{texto}</span>
+    </div>
+  );
+};
+
+// Grabación de pantalla recortada como sticker: DERECHA, borde blanco, esquinas redondeadas, sin audio.
+// El archivo ya viene recortado y con lo privado difuminado; empieza a reproducirse en `at`.
+export const Clip: React.FC<{ src: string; at: number; to: number; cx: number; cy: number; w: number; ratio: number }> = ({ src, at, to, cx, cy, w, ratio }) => {
+  const t = useT();
+  const { show, op, dy } = useIn(at, to);
+  if (!show) return null;
+  const h = w / ratio;
+  const fy = 6 * Math.sin((t - at) * 1.05);
+  return (
+    <div style={{ position: "absolute", left: cx - w / 2, top: cy - h / 2, width: w, height: h, opacity: op, transform: `translateY(${dy + fy}px)`, filter: "drop-shadow(0 14px 30px rgba(0,0,0,0.45))" }}>
+      <div style={{ position: "absolute", inset: -10, background: "#fff", borderRadius: 50 }} />
+      <div style={{ position: "absolute", inset: 0, borderRadius: 42, overflow: "hidden", background: "#000" }}>
+        <Sequence from={Math.round(at * FPS)}>
+          <OffthreadVideo src={staticFile(src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        </Sequence>
+      </div>
     </div>
   );
 };

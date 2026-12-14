@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate } from "remotion";
 import { Base } from "./Layers";
-import { Grande, Grupo, Paso, Serie, Sticker, Titulo, clampX, useT } from "./Piezas";
+import { Clip, Grande, Grupo, Paso, Serie, Sticker, Titulo, clampX, useT } from "./Piezas";
 import guion from "../guion.json";
 
 // Todo el contenido sale de guion.json (ver marca-personal/plantilla-video/guion.ejemplo.json).
@@ -20,6 +20,7 @@ export const Video: React.FC = () => {
           case "grande": return <Grande key={i} texto={c.texto} at={c.at} to={c.to} y={c.y} tam={c.tam} pixel={c.pixel} x={c.x} align={c.align} tachadoAt={c.tachadoAt} />;
           case "grupo": return <Grupo key={i} icono={c.icono} at={c.at} to={c.to} lado={c.lado} cy={c.cy} etiquetas={c.etiquetas} />;
           case "sticker": return <Sticker key={i} src={c.src} at={c.at} to={c.to} cx={c.cx} cy={c.cy} w={c.w} ratio={c.ratio} />;
+          case "clip": return <Clip key={i} src={c.src} at={c.at} to={c.to} cx={c.cx} cy={c.cy} w={c.w} ratio={c.ratio} />;
           case "paso": return <Paso key={i} n={c.n} texto={c.texto} at={c.at} to={c.to} y={c.y} />;
           default: return null;
         }

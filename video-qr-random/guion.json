@@ -1,0 +1,126 @@
+{
+ "serie": "TECH 0 DRAMA",
+ "serieColor": "blanco",
+ "titulo": [
+  "no escanees",
+  "QR's random"
+ ],
+ "tituloY": 1340,
+ "tTitulos": 4.5,
+ "duracion": 23.5,
+ "zoom": [
+  [
+   0,
+   1.0
+  ],
+  [
+   4.5,
+   1.0
+  ],
+  [
+   23.5,
+   1.05
+  ]
+ ],
+ "capas": [
+  {
+   "tipo": "grande",
+   "texto": "estafadores",
+   "at": 3.54,
+   "to": 5.0,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "parquímetros",
+   "at": 6.32,
+   "to": 7.3,
+   "y": 300,
+   "tam": 137
+  },
+  {
+   "tipo": "grande",
+   "texto": "truco útil",
+   "at": 7.48,
+   "to": 8.6,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "real",
+   "at": 8.88,
+   "to": 9.6,
+   "y": 300,
+   "tam": 190,
+   "pixel": true
+  },
+  {
+   "tipo": "grande",
+   "texto": "dirección",
+   "at": 10.4,
+   "to": 11.9,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "código QR",
+   "at": 13.36,
+   "to": 14.6,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "link",
+   "at": 14.68,
+   "to": 15.35,
+   "y": 300,
+   "tam": 190,
+   "pixel": true
+  },
+  {
+   "tipo": "grande",
+   "texto": "verifica",
+   "at": 15.38,
+   "to": 17.0,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "no entres",
+   "at": 18.36,
+   "to": 19.4,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "random",
+   "at": 19.46,
+   "to": 20.1,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "robar datos",
+   "at": 20.6,
+   "to": 22.5,
+   "y": 300,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "hackear",
+   "at": 22.82,
+   "to": 23.5,
+   "y": 300,
+   "tam": 170,
+   "pixel": true
+  }
+ ]
+}

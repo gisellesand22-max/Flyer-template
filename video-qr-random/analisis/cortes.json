@@ -1,0 +1,55 @@
+{
+ "archivos": [
+  "/home/user/Flyer-template/video-qr-random/assets/qr.mov"
+ ],
+ "segmentos": [
+  {
+   "archivo": 0,
+   "ini": 0.9,
+   "fin": 8.15,
+   "texto": "Cuando escaneas códigos QR random en la calle, se ha sabido que estafadores han pegado el propio QR encima de parquímetros.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 8.45,
+   "fin": 12.24,
+   "texto": "Y un truco útil para saber cuál es real y cuál no es siempre ver la dirección.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 12.53,
+   "fin": 14.15,
+   "texto": "antes de abrirla en la cámara.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 14.36,
+   "fin": 17.03,
+   "texto": "cuando escaneas el código QR te va a salir el link abajo.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 17.3,
+   "fin": 22.04,
+   "texto": "Verifica que corresponda con lo que estás escaneando y no entres a códigos random.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 23.87,
+   "fin": 27.27,
+   "texto": "Ahí te pueden robar todos tus datos y hackear.",
+   "marcas": [],
+   "usar": true
+  }
+ ]
+}

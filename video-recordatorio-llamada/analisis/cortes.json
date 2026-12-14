@@ -1,0 +1,90 @@
+{
+ "archivos": [
+  "/home/user/Flyer-template/video-recordatorio-llamada/assets/luego.mov"
+ ],
+ "segmentos": [
+  {
+   "archivo": 0,
+   "ini": 0.84,
+   "fin": 4.27,
+   "texto": "¿Sabías que tu iPhone te puede recordar de regresar una llamada?",
+   "marcas": [
+    "nombre propio: confirmar escritura",
+    "repetido en el tramo 2: se descarta este y se queda el último"
+   ],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 4.79,
+   "fin": 7.42,
+   "texto": "¿Sabías que tu iPhone te puede recordar de regresar una llamada?",
+   "marcas": [
+    "nombre propio: confirmar escritura"
+   ],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 10.85,
+   "fin": 17.27,
+   "texto": "Abre el teléfono, entra a las llamadas y desliza hacia la derecha en la llamada que no devolviste y toca el botón de recordatorio.",
+   "marcas": [],
+   "usar": true
+  },
+  {
+   "archivo": 0,
+   "ini": 17.77,
+   "fin": 19.29,
+   "texto": "Elige cuando quieras el aviso.",
+   "marcas": [
+    "repetido en el tramo 6: se descarta este y se queda el último"
+   ],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 20.17,
+   "fin": 21.02,
+   "texto": "Elige cuándo...",
+   "marcas": [
+    "frase cortada: posible intento fallido"
+   ],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 21.51,
+   "fin": 24.57,
+   "texto": "Elige cuando quieres el aviso y así ya no dependes de estarte acordando.",
+   "marcas": [],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 25.39,
+   "fin": 28.44,
+   "texto": "Abre el teléfono, entra llamadas de Sliza.",
+   "marcas": [
+    "nombre propio: confirmar escritura"
+   ],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 28.88,
+   "fin": 30.1,
+   "texto": "y toca recordatorio.",
+   "marcas": [],
+   "usar": false
+  },
+  {
+   "archivo": 0,
+   "ini": 30.71,
+   "fin": 34.57,
+   "texto": "elige cuándo, si por ejemplo mañana, más tarde, en una hora y listo.",
+   "marcas": [],
+   "usar": true
+  }
+ ]
+}

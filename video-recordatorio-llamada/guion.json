@@ -1,0 +1,88 @@
+{
+ "serie": "TECH 0 DRAMA",
+ "serieColor": "blanco",
+ "titulo": [
+  "tu iphone",
+  "te puede",
+  "recordar de",
+  "regresar una llamada"
+ ],
+ "tituloY": 1130,
+ "tTitulos": 4.5,
+ "duracion": 12.91,
+ "zoom": [
+  [
+   0,
+   1.0
+  ],
+  [
+   4.5,
+   1.0
+  ],
+  [
+   12.91,
+   1.05
+  ]
+ ],
+ "capas": [
+  {
+   "tipo": "clip",
+   "src": "pantalla_sticker.mp4",
+   "at": 4.8,
+   "to": 12.9,
+   "cx": 700,
+   "cy": 1450,
+   "w": 560,
+   "ratio": 0.821917808219178
+  },
+  {
+   "tipo": "grande",
+   "texto": "desliza",
+   "at": 4.82,
+   "to": 6.6,
+   "y": 230,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "recordatorio",
+   "at": 8.36,
+   "to": 9.9,
+   "y": 230,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "mañana",
+   "at": 10.26,
+   "to": 11.1,
+   "y": 230,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "más tarde",
+   "at": 11.16,
+   "to": 11.85,
+   "y": 230,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "1 hora",
+   "at": 11.85,
+   "to": 12.5,
+   "y": 230,
+   "tam": 150
+  },
+  {
+   "tipo": "grande",
+   "texto": "listo",
+   "at": 12.46,
+   "to": 12.9,
+   "y": 230,
+   "tam": 170,
+   "pixel": true
+  }
+ ]
+}
