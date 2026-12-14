@@ -1,0 +1,65 @@
+{
+ "duracion": 23.47,
+ "tramos": [
+  {
+   "texto": "Cuando escaneas códigos QR random en la calle, se ha sabido que estafadores han pegado el propio QR encima de parquímetros.",
+   "desde": 0.0,
+   "hasta": 7.25,
+   "orig": [
+    0,
+    0.9,
+    8.15
+   ]
+  },
+  {
+   "texto": "Y un truco útil para saber cuál es real y cuál no es siempre ver la dirección.",
+   "desde": 7.25,
+   "hasta": 11.04,
+   "orig": [
+    0,
+    8.45,
+    12.24
+   ]
+  },
+  {
+   "texto": "antes de abrirla en la cámara.",
+   "desde": 11.04,
+   "hasta": 12.66,
+   "orig": [
+    0,
+    12.53,
+    14.15
+   ]
+  },
+  {
+   "texto": "cuando escaneas el código QR te va a salir el link abajo.",
+   "desde": 12.66,
+   "hasta": 15.33,
+   "orig": [
+    0,
+    14.36,
+    17.03
+   ]
+  },
+  {
+   "texto": "Verifica que corresponda con lo que estás escaneando y no entres a códigos random.",
+   "desde": 15.33,
+   "hasta": 20.07,
+   "orig": [
+    0,
+    17.3,
+    22.04
+   ]
+  },
+  {
+   "texto": "Ahí te pueden robar todos tus datos y hackear.",
+   "desde": 20.07,
+   "hasta": 23.47,
+   "orig": [
+    0,
+    23.87,
+    27.27
+   ]
+  }
+ ]
+}

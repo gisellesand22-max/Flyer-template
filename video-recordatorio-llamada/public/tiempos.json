@@ -1,0 +1,35 @@
+{
+ "duracion": 12.91,
+ "tramos": [
+  {
+   "texto": "¿Sabías que tu iPhone te puede recordar de regresar una llamada?",
+   "desde": 0.0,
+   "hasta": 2.63,
+   "orig": [
+    0,
+    4.79,
+    7.42
+   ]
+  },
+  {
+   "texto": "Abre el teléfono, entra a las llamadas y desliza hacia la derecha en la llamada que no devolviste y toca el botón de recordatorio.",
+   "desde": 2.63,
+   "hasta": 9.05,
+   "orig": [
+    0,
+    10.85,
+    17.27
+   ]
+  },
+  {
+   "texto": "elige cuándo, si por ejemplo mañana, más tarde, en una hora y listo.",
+   "desde": 9.05,
+   "hasta": 12.91,
+   "orig": [
+    0,
+    30.71,
+    34.57
+   ]
+  }
+ ]
+}
